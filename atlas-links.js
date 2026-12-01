@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -13,7 +13,8 @@
     animal: ["https://world-animal-atlas.vercel.app/", "🦁", "World Animal Atlas", "Animals, dinosaurs, pets, cryptids and monsters"],
     plant: ["https://world-plant-atlas.vercel.app/", "🌿", "World Plant Atlas", "Plants, food, herbs, gardens and farming"],
     myth: ["https://world-myth-atlas.vercel.app/", "🌙", "World Myth Atlas", "Gods, legends, creatures, spirits, the occult and fantasy"],
-    card: ["https://world-card-atlas.vercel.app/", "🂡", "World Card Atlas", "Card games, trading cards, playing cards, poker and bridge"]
+    card: ["https://world-card-atlas.vercel.app/", "🂡", "World Card Atlas", "Card games, trading cards, playing cards, poker and bridge"],
+    storage: ["https://world-storage-atlas.vercel.app/", "💾", "World Storage Atlas", "Drives, discs, memory, databases, cloud and data centres"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -43,7 +44,7 @@
     "media:index": [["know", "learn-online.html", "Learn online", "The best free courses, books and educational channels"], ["cars", "famous.html", "Famous cars", "Cars from films, TV and games"], ["money", "fictional.html", "Fictional money", "Money from films, books and games"]],
     "media:film": [["cars", "famous.html", "Famous cars from films", "The cars that starred on screen"], ["money", "fictional.html", "Fictional money", "Currencies from films"]],
     "media:tv": [["cars", "famous.html", "Famous cars from TV", "The cars that starred on screen"], ["money", "fictional.html", "Fictional money", "Currencies from TV"]],
-    "media:videogame": [["card", K("tcg"), "Trading card games", "Magic, Pokémon, Yu-Gi-Oh! and more"], ["cars", "famous.html", "Cars from video games", "Famous game cars"], ["money", "fictional.html", "Game currencies", "Money from video games"]],
+    "media:videogame": [["storage", "compare.html", "How big is a game? (storage atlas)", "Storage compared, with a calculator"], ["card", K("tcg"), "Trading card games", "Magic, Pokémon, Yu-Gi-Oh! and more"], ["cars", "famous.html", "Cars from video games", "Famous game cars"], ["money", "fictional.html", "Game currencies", "Money from video games"]],
     "media:character": [["myth", K("race"), "Fantasy races and beings", "Elves, orcs and more"], ["animal", K("fictionalanimal"), "Fictional animals", "Cartoon and storybook animals"], ["animal", K("monster"), "Monsters", "Kaiju, aliens and creatures"], ["cars", "famous.html", "Famous fictional cars", "What these characters drive"], ["money", "fictional.html", "Fictional money", "What they pay with"]],
     "media:actor": [["cars", "famous.html", "Famous cars from films", "Cars that shared the screen with them"]],
     "media:director": [["cars", "famous.html", "Famous cars from films", "Cars that starred in famous films"]],
@@ -59,7 +60,7 @@
     "media:band": [["know", K("musicinstrument"), "Musical instruments", "Guitars, drums, keyboards and more"]],
     "media:youtuber": [["know", "learn-online.html", "Educational channels", "The best channels for learning"]],
     "media:web": [["know", "learn-online.html", "Learn online", "Educational videos and courses"]],
-    "media:website": [["know", K("resource"), "Learning websites", "Encyclopedias, dictionaries and digital libraries"]],
+    "media:website": [["storage", K("archive"), "Web archives (storage atlas)", "Where old websites are saved"], ["know", K("resource"), "Learning websites", "Encyclopedias, dictionaries and digital libraries"]],
     "media:years": [["know", "timeline.html", "History timeline", "What happened in the world that century"]],
     "media:quiz": [["know", "quiz.html", "Knowledge quizzes", "Element symbols, history and formulas"]],
     "know:index": [["geo", "index.html", "World Geology Atlas", "Gems, minerals, volcanoes and deep time"], ["cars", "globe.html", "Car globe", "Every country's car makes on a spinning globe"], ["cars", "index.html", "World Car Atlas", "Every car make and model"], ["money", "index.html", "World Money Atlas", "Every currency, coin and banknote"], ["media", "index.html", "World Media Atlas", "Every famous book, film, game and song"]],
@@ -202,7 +203,14 @@
     "card:bridge": [["know", K("country"), "Countries", "Where the champions come from"]],
     "card:magician": [["myth", K("occultist"), "Occultists", "Magic as belief rather than as a show"], ["media", K("film"), "Movies", "Films about magicians"]],
     "card:hands": [["media", K("gamedesigner"), "Game designers", "The people who invent games"], ["know", K("scientist"), "Scientists", "The mathematicians who worked out probability"]],
-    "card:decks": [["myth", K("divination"), "Divination", "How tarot cards became a way to tell fortunes"], ["know", K("country"), "Countries", "Where each deck is played"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
+    "card:decks": [["myth", K("divination"), "Divination", "How tarot cards became a way to tell fortunes"], ["know", K("country"), "Countries", "Where each deck is played"]],    "storage:index": [["media", K("videogame"), "Video games", "The games that fill our drives"], ["media", K("film"), "Movies", "What a terabyte of films looks like"], ["arch", K("office"), "Office buildings", "Where many data centres sit"]],
+    "storage:media": [["media", K("film"), "Movies", "Films that came on VHS, DVD and Blu-ray"], ["media", K("album"), "Albums", "Music on vinyl, cassette and CD"]],
+    "storage:disc": [["media", K("album"), "Albums", "The first CDs held music"], ["media", K("film"), "Movies", "DVD and Blu-ray releases"]],
+    "storage:memory": [["geo", K("mineral"), "Minerals", "Silicon and the minerals in every chip"], ["know", K("scientist"), "Scientists", "The physicists behind memory chips"]],
+    "storage:datacenter": [["arch", K("office"), "Office buildings", "Big buildings of the digital age"], ["know", K("country"), "Countries", "Where the internet's data lives"]],
+    "storage:archive": [["media", K("book"), "Books", "What digital libraries preserve"], ["media", K("website"), "Websites", "The sites web archives save"]],
+    "storage:company": [["money", "finance.html", "Finance", "Markets and big companies"], ["cars", "index.html", "Car makers", "Another industry of giants"]],
+    "storage:compare": [["media", K("film"), "Movies", "How big is a film?"], ["media", K("videogame"), "Video games", "How big is a game?"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
   };
   const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   const P = new URLSearchParams(location.search), kind = P.get("kind") || P.get("list") || "";
