@@ -228,6 +228,8 @@
     "health:outbreak": [["history", K("plague"), "Pandemics and famines", "More on the history atlas"], ["know", K("country"), "Countries", "Where outbreaks happened"]],
     "health:hospital": [["arch", K("hospital"), "Hospital buildings", "The architecture of hospitals"], ["know", K("country"), "Countries", "Health around the world"]],
     "health:scientist": [["know", K("scientist"), "Scientists", "Scientists in every field"], ["history", K("historian"), "Historians", "Who wrote the history of medicine"]],
+    "health:poison": [["plant", K("fungus"), "Fungi", "Including poisonous mushrooms"], ["animal", K("spider"), "Spiders", "Some carry venom"], ["animal", K("reptile"), "Reptiles", "Venomous snakes and lizards"], ["geo", K("mineral"), "Minerals", "Arsenic, mercury and other toxic minerals"]],
+    "health:poisoning": [["plant", K("fungus"), "Fungi", "Mushrooms that cause poisoning"], ["animal", K("seacreature"), "Sea creatures", "Jellyfish, pufferfish and cone snails"]],
     "health:anatomy": [["animal", K("mammal"), "Mammals", "Our closest relatives' bodies"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
   };
   const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
