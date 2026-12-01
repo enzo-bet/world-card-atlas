@@ -15,7 +15,7 @@
     myth: ["https://world-myth-atlas.vercel.app/", "🌙", "World Myth Atlas", "Gods, legends, creatures, spirits, the occult and fantasy"],
     card: ["https://world-card-atlas.vercel.app/", "🂡", "World Card Atlas", "Card games, trading cards, playing cards, poker and bridge"],
     storage: ["https://world-storage-atlas.vercel.app/", "💾", "World Storage Atlas", "Drives, discs, memory, databases, cloud and data centres"],
-    history: ["https://world-history-atlas.vercel.app/", "⚔️", "World History Atlas", "Wars, empires, revolutions, treaties and the people of history"]
+    history: ["https://world-history-atlas-seven.vercel.app/", "⚔️", "World History Atlas", "Wars, empires, revolutions, treaties and the people of history"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
