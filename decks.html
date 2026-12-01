@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suits of the world · World Card Atlas</title>
+<meta name="description" content="The playing card suits used around the world: French, German, Swiss, Italian and Spanish suits, the tarot, Japanese hanafuda, Indian ganjifa and Chinese money cards, with how many cards each deck has and where it is played.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="decks">
+<main class="tool">
+  <section class="hero" style="text-align:center">
+    <p class="kicker">Interactive · Suits of the world</p>
+    <h1>Hearts, acorns, <span class="grad">cups and coins</span></h1>
+    <p class="lead" style="margin:0 auto">Playing cards reached Europe from the Islamic world in the 1370s with four suits of cups, coins, swords and polo sticks. Each region then made its own. Click a deck to see its suits and its cards.</p>
+  </section>
+  <div class="suitgrid" id="decks"></div>
+  <div class="tpanel" id="view" hidden></div>
+  <div class="tpanel"><h2>How the suits match up</h2>
+    <div style="overflow-x:auto"><table class="htable"><thead><tr><th>French</th><th>German</th><th>Swiss</th><th>Italian and Spanish</th></tr></thead><tbody>
+      <tr><td>♥ Hearts</td><td>♥ Hearts</td><td>🌹 Roses</td><td>🏆 Cups</td></tr>
+      <tr><td>♦ Diamonds</td><td>🔔 Bells</td><td>🔔 Bells</td><td>🪙 Coins</td></tr>
+      <tr><td>♣ Clubs</td><td>🌰 Acorns</td><td>🌰 Acorns</td><td>🪵 Clubs (batons)</td></tr>
+      <tr><td>♠ Spades</td><td>🍃 Leaves</td><td>🛡️ Shields</td><td>🗡️ Swords</td></tr>
+    </tbody></table></div>
+    <p class="muted" style="font-size:13px">This is the usual way players line the suits up when they move between decks. Historians do not agree that each pair has the same origin.</p>
+  </div>
+</main>
+<script src="data-index.js"></script>
+<script src="cardart.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = s => document.querySelector(s), esc = MA.esc;
+  // [name, suits for the drawing, symbols, cards in a deck, where, the story, ranks shown, browse search]
+  const D = [
+    ["French suits", ["spades", "hearts", "diamonds", "clubs"], "♠ ♥ ♦ ♣", "52, plus jokers", "Almost the whole world", "Made in France in the 1480s. Simple shapes in two colours were cheap to stencil, so this deck spread everywhere and is now the standard pack for poker, bridge and solitaire.", ["A", "K", "Q", "J", "10", "7"]],
+    ["German suits", ["hearts", "bells", "acorns", "leaves"], "♥ 🔔 🌰 🍃", "32 or 36", "Germany, Austria, Czechia, Slovakia, Hungary, Slovenia", "Used since the 1400s for Skat, Schafkopf and Doppelkopf. The court cards are a king, an Ober (upper knave) and an Unter (lower knave), with no queen.", ["A", "K", "C", "J", "10", "7"]],
+    ["Swiss suits", ["roses", "bells", "acorns", "shields"], "🌹 🔔 🌰 🛡️", "36", "German-speaking Switzerland", "Played above all for Jass, the Swiss national card game. The ten is a banner card rather than a number card.", ["A", "K", "C", "J", "10", "6"]],
+    ["Italian suits", ["cups", "coins", "swords", "batons"], "🏆 🪙 🗡️ 🪵", "40", "Italy", "Each region has its own pattern (Neapolitan, Piacentine, Sicilian…). Used for Scopa, Briscola and Tressette. The swords curve and cross.", ["K", "C", "J", "7", "3", "A"]],
+    ["Spanish suits", ["cups", "coins", "swords", "batons"], "🏆 🪙 🗡️ 🪵", "40 or 48", "Spain, Latin America, the Philippines", "The baraja española, with a king, a knight and a jack. There are no tens: the number cards stop at nine.", ["K", "C", "J", "7", "5", "A"]],
+    ["Tarot", ["cups", "swords", "batons", "coins"], "🏆 🗡️ 🪵 🪙 + 22 trumps", "78", "France, Italy, Austria, Central Europe", "Invented in northern Italy in the 1440s to play games with a permanent trump suit. Card reading with tarot only began in the late 1700s. The French game Tarot is still played with these cards.", ["T0", "T1", "T13", "T19", "T21", "K"]],
+    ["Hanafuda", ["roses", "leaves", "bells", "acorns"], "🌸 12 flowers", "48", "Japan, Korea (hwatu), Hawaii", "Twelve suits, one for each month, each a flower or plant with four cards. Made in Japan after Western cards were banned in the 1600s. Played in Koi-Koi and, in Korea, Go-Stop.", []],
+    ["Ganjifa", ["coins", "swords", "cups", "bells"], "8 to 12 suits", "96 or more", "India, Iran", "Round, hand-painted cards from the Mughal court. The Dashavatara ganjifa has ten suits for the ten avatars of Vishnu.", []],
+    ["Chinese money cards", ["coins", "batons", "cups", "bells"], "coins · strings · myriads", "30 to 120", "China", "Some of the oldest cards in the world, suited in coins, strings of coins and tens of thousands. Mahjong tiles grew out of them.", []]
+  ];
+  const TR = { T0: ["The Fool", 0, "🐕"], T1: ["The Magician", 1, "🪄"], T13: ["Death", 13, "💀"], T19: ["The Sun", 19, "☀️"], T21: ["The World", 21, "🌍"] };
+  $("#decks").innerHTML = D.map((d, i) => `<button type="button" class="gcard" data-i="${i}" style="text-align:left;cursor:pointer;color:inherit;font:inherit">
+    <div style="height:120px">${CardArt.fan(d[1])}</div><h3>${esc(d[0])}</h3><div class="sy">${esc(d[2])}</div><div class="meta" style="margin-top:6px"><span>🂠 ${esc(d[3])} cards</span></div><p>${esc(d[4])}</p></button>`).join("");
+  $("#decks").onclick = e => { const b = e.target.closest("button[data-i]"); if (!b) return; const d = D[+b.dataset.i];
+    const cards = d[6].map((r, j) => TR[r] ? CardArt.tarot ? `<div style="width:110px">${CardArt.draw("deck", [TR[r][0]])}</div>` : "" : `<div style="width:110px"><svg viewBox="0 0 220 160" class="cardsvg">${CardArt.playing(r, d[1][j % 4])}</svg></div>`).join("");
+    $("#view").hidden = false;
+    $("#view").innerHTML = `<h2>${esc(d[0])}</h2><p>${esc(d[5])}</p><div class="meta"><span>🂠 ${esc(d[3])} cards</span><span>🌍 ${esc(d[4])}</span></div>${cards ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:12px">${cards}</div>` : ""}
+      <p style="margin-top:12px"><a href="browse.html?kind=deck">See every card and deck in the atlas →</a></p>`;
+    $("#view").scrollIntoView({ behavior: "smooth", block: "start" }); };
+})();
+</script>
+<script src="chat.js" data-site="World Card Atlas" data-repo="enzo-bet/world-card-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="card" defer></script>
+</body>
+</html>

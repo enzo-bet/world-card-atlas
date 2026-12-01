@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker hands and odds · World Card Atlas</title>
+<meta name="description" content="Every poker hand from royal flush to high card, with how many ways each can be dealt and the real odds for five and seven cards. Deal a hand and see what you got.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="hands">
+<main class="tool">
+  <section class="hero" style="text-align:center">
+    <p class="kicker">Interactive · Poker hands</p>
+    <h1>From royal flush <span class="grad">to high card</span></h1>
+    <p class="lead" style="margin:0 auto">The ten poker hands, best first, with the exact number of ways each can be dealt from a shuffled 52-card deck. Deal yourself a hand to see where it lands.</p>
+  </section>
+  <div class="tpanel">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="deal">🂠 Deal five cards</button><button type="button" class="btn" id="deal7" style="background:var(--surface2)">Deal seven (Texas hold 'em)</button><div class="pcards" id="hand"></div></div>
+    <p id="got" style="margin:12px 0 0;font-weight:700" aria-live="polite"></p>
+    <p class="muted" id="tally" style="margin:4px 0 0;font-size:13px"></p>
+  </div>
+  <div class="tpanel" style="overflow-x:auto">
+    <div class="chips" id="mode"><button type="button" data-m="5" class="on">Five cards</button><button type="button" data-m="7">Best five of seven</button></div>
+    <table class="htable"><thead><tr><th>#</th><th>Hand</th><th>Example</th><th>Ways</th><th>Chance</th><th>About 1 in</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="muted" style="font-size:13px;margin:10px 0 0" id="foot"></p>
+  </div>
+  <div class="tpanel"><h2>Good to know</h2>
+    <ul>
+      <li>Suits are all equal in poker. Two flushes are compared by their highest card, then the next, and so on.</li>
+      <li>An ace can be high (10-J-Q-K-A) or low (A-2-3-4-5, called the wheel), but a straight cannot wrap around, so Q-K-A-2-3 is not a straight.</li>
+      <li>With seven cards, a pair or better turns up more than 4 times in 5, which is why winning hands in hold 'em are so much stronger than in five-card draw.</li>
+      <li>These are plain facts about a shuffled deck, not betting advice. In many places you must be an adult to play poker for money.</li>
+    </ul></div>
+</main>
+<script src="data-index.js"></script>
+<script src="cardart.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = s => document.querySelector(s), esc = MA.esc;
+  // [name, what it is, example, ways with 5 cards (of 2,598,960), ways as best 5 of 7 (of 133,784,560)]
+  const H = [
+    ["Royal flush", "A, K, Q, J and 10 of one suit", "AS KS QS JS TS", 4, 4324],
+    ["Straight flush", "Five in a row, all one suit", "9H 8H 7H 6H 5H", 36, 37260],
+    ["Four of a kind", "Four cards of one rank", "QC QD QH QS 4D", 624, 224848],
+    ["Full house", "Three of a kind and a pair", "7S 7H 7D KC KS", 3744, 3473184],
+    ["Flush", "Five of one suit, not in a row", "AD JD 8D 6D 2D", 5108, 4047644],
+    ["Straight", "Five in a row, mixed suits", "TC 9D 8S 7H 6C", 10200, 6180020],
+    ["Three of a kind", "Three cards of one rank", "5C 5D 5S KH 2D", 54912, 6461620],
+    ["Two pair", "Two different pairs", "JH JC 4S 4D AC", 123552, 31433400],
+    ["One pair", "Two cards of one rank", "TD TS 8C 4H 3S", 1098240, 58627800],
+    ["High card", "None of the above", "AH JD 8S 5C 3D", 1302540, 23294460]
+  ];
+  const TOTAL = { 5: 2598960, 7: 133784560 };
+  const RN = "23456789TJQKA", RL = { T: "10" }, SY = { S: "♠", H: "♥", D: "♦", C: "♣" };
+  const pc = c => `<span class="pcard${"HD".includes(c[1]) ? " red" : ""}">${RL[c[0]] || c[0]}<b>${SY[c[1]]}</b></span>`;
+  let mode = 5;
+  const pct = p => p >= 1 ? p.toFixed(2) + "%" : p >= .01 ? p.toFixed(3) + "%" : p.toFixed(5) + "%";
+  function rows(hit) {
+    $("#rows").innerHTML = H.map((h, i) => { const w = h[mode === 5 ? 3 : 4], p = w / TOTAL[mode] * 100;
+      return `<tr${hit === i ? ' class="hit"' : ""}><td class="n">${i + 1}</td><td><b>${h[0]}</b><br><small class="muted">${h[1]}</small></td><td><div class="pcards">${h[2].split(" ").map(pc).join("")}</div></td><td class="n">${w.toLocaleString("en")}</td><td class="n">${pct(p)}</td><td class="n">${Math.round(TOTAL[mode] / w).toLocaleString("en")}</td></tr>`; }).join("");
+    $("#foot").textContent = mode === 5 ? "Out of 2,598,960 different five-card hands." : "Out of 133,784,560 different seven-card deals, counting the best five-card hand in each.";
+  }
+  // best poker hand among any number of cards (5 to 7); returns the row number above
+  function rank5(cs) {
+    const r = cs.map(c => RN.indexOf(c[0])).sort((a, b) => b - a), s = cs.map(c => c[1]);
+    const flush = s.every(x => x === s[0]), u = [...new Set(r)];
+    const straight = u.length === 5 && (r[0] - r[4] === 4 || r.join() === "12,3,2,1,0");
+    const cnt = Object.values(r.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {})).sort((a, b) => b - a);
+    if (straight && flush) return r[0] === 12 && r[4] === 8 ? 0 : 1;
+    if (cnt[0] === 4) return 2; if (cnt[0] === 3 && cnt[1] === 2) return 3; if (flush) return 4; if (straight) return 5;
+    if (cnt[0] === 3) return 6; if (cnt[0] === 2 && cnt[1] === 2) return 7; if (cnt[0] === 2) return 8; return 9;
+  }
+  function best(cs) { if (cs.length === 5) return rank5(cs); let b = 9; const n = cs.length;
+    for (let a = 0; a < n; a++) for (let c = a + 1; c < n; c++) { const five = cs.filter((_, i) => i !== a && i !== c); b = Math.min(b, rank5(five)); } return b; }
+  const tally = { 5: Array(10).fill(0), 7: Array(10).fill(0) };
+  function deal(n) {
+    const deck = []; for (const r of RN) for (const s of "SHDC") deck.push(r + s);
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296) * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const hand = deck.slice(0, n), b = best(hand); tally[n][b]++;
+    if (mode !== n) { mode = n; document.querySelectorAll("#mode button").forEach(x => x.classList.toggle("on", +x.dataset.m === n)); }
+    $("#hand").innerHTML = hand.map(pc).join(""); $("#got").textContent = (n === 7 ? "Your best five make: " : "You got: ") + H[b][0] + (b <= 3 ? " 🎉" : "");
+    const T = tally[n], tot = T.reduce((a, x) => a + x, 0);
+    $("#tally").textContent = `Your ${tot} deal${tot > 1 ? "s" : ""} of ${n}: ` + H.map((h, i) => T[i] ? `${h[0]} ${T[i]}` : "").filter(Boolean).join(" · ");
+    rows(b);
+  }
+  $("#deal").onclick = () => deal(5); $("#deal7").onclick = () => deal(7);
+  $("#mode").onclick = e => { const b = e.target.closest("button"); if (!b) return; mode = +b.dataset.m; document.querySelectorAll("#mode button").forEach(x => x.classList.toggle("on", x === b)); rows(); };
+  $("#hand").innerHTML = "<span class='pcard back'></span>".repeat(5); rows();
+})();
+</script>
+<script src="chat.js" data-site="World Card Atlas" data-repo="enzo-bet/world-card-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="card" defer></script>
+</body>
+</html>

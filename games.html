@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card game finder · World Card Atlas</title>
+<meta name="description" content="Find a card game to play: filter classic card games by number of players, kind of game, how long it takes and how hard it is to learn.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+</head>
+<body data-page="games">
+<main class="tool">
+  <section class="hero" style="text-align:center">
+    <p class="kicker">Interactive · Card game finder</p>
+    <h1>What shall we <span class="grad">play tonight?</span></h1>
+    <p class="lead" style="margin:0 auto">Pick how many people are playing and what you feel like. Every game here needs only an ordinary deck, unless it says otherwise.</p>
+  </section>
+  <div class="tpanel">
+    <p class="flabel">Players</p><div class="chips" id="fp"></div>
+    <p class="flabel">Kind of game</p><div class="chips" id="ft"></div>
+    <p class="flabel">How hard to learn</p><div class="chips" id="fd"></div>
+    <p class="flabel">How long</p><div class="chips" id="fm"></div>
+  </div>
+  <p class="muted" id="count" style="margin-top:14px"></p>
+  <div class="glist" id="list"></div>
+</main>
+<script src="data-index.js"></script>
+<script src="cardart.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = s => document.querySelector(s), esc = MA.esc;
+  // [name, min players, max players, deck, kind, minutes, difficulty 1-3, country, short description]
+  const G = [
+    ["Solitaire (Klondike)", 1, 1, "52 cards", "Patience", 10, 1, "Unknown, 1800s", "Build four piles from ace to king, moving cards between seven columns in alternating colours."],
+    ["FreeCell", 1, 1, "52 cards", "Patience", 10, 2, "United States", "A patience where all cards are dealt face up and four free cells help you move them. Almost every deal can be won."],
+    ["Spider", 1, 1, "Two 52-card decks", "Patience", 20, 2, "Unknown", "Make runs from king down to ace in one suit to clear them off the table."],
+    ["War", 2, 2, "52 cards", "Children's", 20, 1, "Unknown", "Both players turn over a card; the higher one wins both. Pure luck, perfect for small children."],
+    ["Go Fish", 2, 6, "52 cards", "Children's", 15, 1, "Unknown", "Ask other players for cards to collect sets of four of a kind."],
+    ["Old Maid (Black Peter)", 2, 8, "52 cards minus a queen", "Children's", 10, 1, "Unknown", "Pair off your cards and avoid being left holding the odd card at the end."],
+    ["Snap", 2, 6, "52 cards", "Children's", 10, 1, "United Kingdom", "Turn cards over in turn and be first to shout Snap when two match."],
+    ["Crazy Eights", 2, 7, "52 cards", "Shedding", 15, 1, "United States", "Match the last card by suit or rank to get rid of your cards; eights are wild. The ancestor of Uno."],
+    ["Uno", 2, 10, "Uno deck", "Shedding", 20, 1, "United States, 1971", "Match by colour or number, with skip, reverse and draw-two cards. Call Uno when one card is left."],
+    ["Mau-Mau", 2, 5, "32 or 52 cards", "Shedding", 15, 1, "Germany", "The German cousin of Crazy Eights, with special powers for sevens, eights and jacks."],
+    ["President", 4, 8, "52 cards", "Shedding", 20, 1, "Unknown", "Get rid of your cards by beating the last play; finishing order decides who is president next round."],
+    ["Hearts", 4, 4, "52 cards", "Trick-taking", 30, 2, "United States", "Avoid winning tricks with hearts and the queen of spades, or take them all to shoot the moon."],
+    ["Spades", 4, 4, "52 cards", "Trick-taking", 45, 2, "United States, 1930s", "Partners bid how many tricks they will take; spades are always trumps."],
+    ["Whist", 4, 4, "52 cards", "Trick-taking", 30, 2, "England, 1600s", "The classic partnership trick-taking game, ancestor of bridge."],
+    ["Contract bridge", 4, 4, "52 cards", "Trick-taking", 60, 3, "United States, 1925", "Partners bid a contract, then try to win that many tricks. The great card game of skill."],
+    ["Euchre", 4, 4, "24 cards (9 to ace)", "Trick-taking", 30, 2, "United States", "A fast partnership game where the two jacks of the trump colour are the highest cards."],
+    ["Oh Hell", 3, 7, "52 cards", "Trick-taking", 40, 1, "England", "Bid exactly how many tricks you will take each hand; the hand size changes every round."],
+    ["Belote", 4, 4, "32 cards", "Trick-taking", 30, 2, "France", "France's favourite card game: points for winning certain cards in tricks, with a trump suit."],
+    ["Skat", 3, 3, "32 cards", "Trick-taking", 45, 3, "Germany, 1810s", "Germany's national card game: one player bids to win against the other two."],
+    ["Briscola", 2, 4, "40 Italian cards", "Trick-taking", 20, 1, "Italy", "Win tricks holding aces and threes, with a trump suit turned up at the start."],
+    ["Tarot (French tarot)", 3, 5, "78-card tarot deck", "Trick-taking", 45, 3, "France", "A trick-taking game with the 22 trumps of the tarot deck and a taker against everyone else."],
+    ["Rummy", 2, 6, "52 cards", "Rummy", 30, 1, "United States, 1900s", "Draw and discard to collect sets and runs, then lay them all down."],
+    ["Gin rummy", 2, 2, "52 cards", "Rummy", 30, 2, "United States, 1909", "Two-player rummy where you knock when your unmatched cards add up to ten or less."],
+    ["Canasta", 2, 6, "Two 52-card decks with jokers", "Rummy", 60, 2, "Uruguay, 1939", "Partners meld cards of the same rank; a meld of seven is a canasta."],
+    ["Cribbage", 2, 4, "52 cards and a cribbage board", "Adding", 30, 2, "England, 1600s", "Score points for fifteens, pairs and runs, pegging them on a wooden board."],
+    ["Scopa", 2, 4, "40 Italian cards", "Fishing", 20, 1, "Italy", "Capture cards from the table that match or add up to the card you play."],
+    ["Casino", 2, 4, "52 cards", "Fishing", 20, 2, "Europe, 1700s", "Capture cards from the table by matching or adding, and build combinations to take later."],
+    ["Go-Stop", 2, 3, "48 hanafuda cards", "Fishing", 30, 2, "Korea", "Match flower cards by month, then decide whether to stop and score or go on for more."],
+    ["Blackjack", 2, 7, "One or more 52-card decks", "Casino", 10, 1, "France or Spain, 1700s", "Get closer to 21 than the dealer without going over."],
+    ["Texas hold 'em", 2, 10, "52 cards", "Poker", 60, 2, "United States, 1900s", "Make the best five-card hand from two private and five shared cards, betting as they appear."],
+    ["Five-card draw", 2, 6, "52 cards", "Poker", 30, 1, "United States, 1800s", "The simplest poker: one round of swapping cards, then bet on your hand."],
+    ["Baccarat", 2, 14, "Six or eight 52-card decks", "Casino", 10, 1, "Italy or France, 1400s", "Bet on whether the player or the banker hand will be closer to nine."],
+    ["Durak", 2, 6, "36 cards", "Shedding", 20, 2, "Russia", "Attack and defend with cards; the last one holding cards is the fool."],
+    ["Speed (Spit)", 2, 2, "52 cards", "Racing", 5, 1, "Unknown", "Both play at once, racing to put cards one higher or lower on two piles."],
+    ["Nertz", 2, 6, "One deck per player", "Racing", 15, 2, "United States", "Competitive patience: everyone plays at the same time onto shared piles."],
+    ["Pinochle", 2, 4, "48-card pinochle deck", "Trick-taking", 60, 3, "United States, 1800s", "Meld combinations, then win tricks holding valuable cards."],
+    ["Sheepshead", 3, 5, "32 cards", "Trick-taking", 45, 3, "Germany (Schafkopf)", "Queens and jacks are always trumps; the picker plays alone or with a secret partner."],
+    ["Hanabi", 2, 5, "Hanabi deck", "Cooperative", 25, 2, "France, 2010", "Hold your cards facing away from you and give each other clues to build fireworks together."]
+  ];
+  const KINDS = [...new Set(G.map(g => g[4]))];
+  const F = { p: 0, t: "", d: 0, m: 0 };
+  const chips = (id, opts, key) => { $(id).innerHTML = opts.map(([v, l]) => `<button type="button" data-v="${v}"${String(F[key]) === String(v) ? ' class="on"' : ""}>${esc(l)}</button>`).join("");
+    $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; F[key] = isNaN(+b.dataset.v) || b.dataset.v === "" ? b.dataset.v : +b.dataset.v; $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); }; };
+  chips("#fp", [[0, "Any"], [1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5–6"], [7, "7 or more"]], "p");
+  chips("#ft", [["", "Any"], ...KINDS.map(k => [k, k])], "t");
+  chips("#fd", [[0, "Any"], [1, "Easy"], [2, "Medium"], [3, "Takes practice"]], "d");
+  chips("#fm", [[0, "Any"], [15, "15 minutes or less"], [30, "Up to 30"], [60, "Up to an hour"]], "m");
+  const SUITS = g => /italian|scopa|briscola/i.test(g[3] + g[0]) ? ["cups", "coins", "swords"] : /hanafuda|go-stop/i.test(g[0] + g[3]) ? ["roses", "leaves", "bells"] : /tarot/i.test(g[3]) ? ["cups", "swords", "batons"] : ["spades", "hearts", "clubs"];
+  function draw() {
+    const L = G.filter(g => (!F.p || (F.p === 5 ? g[1] <= 6 && g[2] >= 5 : F.p === 7 ? g[2] >= 7 : g[1] <= F.p && g[2] >= F.p)) && (!F.t || g[4] === F.t) && (!F.d || g[6] === F.d) && (!F.m || g[5] <= F.m));
+    $("#count").textContent = L.length ? `${L.length} game${L.length > 1 ? "s" : ""} to play` : "No game matches all of that. Try changing one choice.";
+    $("#list").innerHTML = L.map(g => `<article class="gcard"><div style="display:flex;gap:12px;align-items:center"><div style="width:84px;flex:none">${CardArt.fan(SUITS(g))}</div><div><h3>${esc(g[0])}</h3><div class="meta"><span>👥 ${g[1] === g[2] ? g[1] : g[1] + "–" + g[2]}</span><span>⏱ ${g[5]} min</span><span>${["", "🟢 Easy", "🟡 Medium", "🔴 Takes practice"][g[6]]}</span></div></div></div>
+      <p>${esc(g[8])}</p><div class="meta" style="margin-top:8px"><span>🂠 ${esc(g[3])}</span><span>${esc(g[4])}</span><span>🌍 ${esc(g[7])}</span></div>
+      <a class="more" href="https://www.pagat.com/search.html?q=${encodeURIComponent(g[0].replace(/ \(.*\)/, ""))}" target="_blank" rel="noopener">How to play (Pagat) →</a></article>`).join("");
+  }
+  draw();
+})();
+</script>
+<script src="chat.js" data-site="World Card Atlas" data-repo="enzo-bet/world-card-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="card" defer></script>
+</body>
+</html>
