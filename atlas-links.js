@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -14,7 +14,8 @@
     plant: ["https://world-plant-atlas.vercel.app/", "🌿", "World Plant Atlas", "Plants, food, herbs, gardens and farming"],
     myth: ["https://world-myth-atlas.vercel.app/", "🌙", "World Myth Atlas", "Gods, legends, creatures, spirits, the occult and fantasy"],
     card: ["https://world-card-atlas.vercel.app/", "🂡", "World Card Atlas", "Card games, trading cards, playing cards, poker and bridge"],
-    storage: ["https://world-storage-atlas.vercel.app/", "💾", "World Storage Atlas", "Drives, discs, memory, databases, cloud and data centres"]
+    storage: ["https://world-storage-atlas.vercel.app/", "💾", "World Storage Atlas", "Drives, discs, memory, databases, cloud and data centres"],
+    history: ["https://world-history-atlas.vercel.app/", "⚔️", "World History Atlas", "Wars, empires, revolutions, treaties and the people of history"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -71,7 +72,7 @@
     "know:inventor": [["cars", "history.html", "History of the car", "The inventors of the automobile"]],
     "know:element": [["geo", K("mineral"), "Minerals", "The minerals each element forms"], ["money", "metals.html", "Gold and gems", "Precious metals and gemstones as money"]],
     "know:mineral": [["geo", K("mineral"), "Minerals in depth", "Formula, crystal system and hardness"], ["geo", "hardness.html", "Hardness scale", "What scratches what"], ["money", "metals.html", "Gold and gems", "Gemstones and precious metals"]],
-    "know:country": [["arch", "map.html", "Buildings on a map", "Famous buildings in every country"], ["money", "index.html#catalogue", "Money of every country", "Coins and banknotes"], ["cars", "globe.html", "Car makes by country", "Each country's cars on a globe"], ["money", "globe.html", "Currency globe", "Each country's currency on a globe"]],
+    "know:country": [["history", K("state"), "Empires and historical countries", "The countries that came before"], ["arch", "map.html", "Buildings on a map", "Famous buildings in every country"], ["money", "index.html#catalogue", "Money of every country", "Coins and banknotes"], ["cars", "globe.html", "Car makes by country", "Each country's cars on a globe"], ["money", "globe.html", "Currency globe", "Each country's currency on a globe"]],
     "know:city": [["cars", "roadtrips.html", "Famous road trips", "Drive between the great cities"]],
     "know:mountain": [["cars", "roadtrips.html", "Famous road trips", "Mountain passes and scenic roads"]],
     "know:park": [["cars", "roadtrips.html", "Famous road trips", "Drive to the great parks"]],
@@ -108,7 +109,7 @@
     "arch:map": [["know", "globe.html", "World explorer", "Every country on a spinning globe"], ["cars", "roadtrips.html", "Famous road trips", "Routes past the great buildings"]],
     "arch:skyline": [["know", K("law"), "Laws of physics", "The forces that tall buildings must resist"], ["know", K("unit"), "Units of measurement", "Metres, feet and more"]],
     "arch:timeline": [["know", "timeline.html", "History timeline", "Empires, wars and ideas, century by century"]],
-    "arch:castle": [["know", K("war"), "Wars", "The wars these castles were built for"], ["know", K("dynasty"), "Dynasties", "The families who built them"]],
+    "arch:castle": [["history", K("battle"), "Battles and sieges (history atlas)", "The battles fought at castles"], ["know", K("war"), "Wars", "The wars these castles were built for"], ["know", K("dynasty"), "Dynasties", "The families who built them"]],
     "arch:palace": [["know", K("dynasty"), "Dynasties", "The rulers who lived in them"], ["know", K("empire"), "Empires", "The empires behind them"]],
     "arch:ancient": [["know", K("civilization"), "Civilizations", "The cultures that built them"], ["know", K("period"), "Historical periods", "When they were built"]],
     "arch:heritage": [["know", K("park"), "National parks", "Natural wonders to visit"], ["know", K("country"), "Countries", "The countries they are in"]],
@@ -181,7 +182,7 @@
     "plant:quiz": [["animal", "quiz.html", "Real or myth? quiz", "Animal quizzes"], ["geo", "quiz.html", "Geology quizzes", "Which mineral is harder?"]],    "know:dish": [["plant", K("fruit"), "Fruits", "Fruits from around the world"], ["plant", K("spice"), "Spices", "What gives dishes their flavour"]],
     "myth:index": [["know", K("religion"), "Religions", "The faiths behind many myths"], ["media", K("book"), "Books", "Fantasy novels and retold myths"]],
     "myth:god": [["know", K("religion"), "Religions", "Living religions and their gods"], ["arch", K("temple"), "Temples", "Where the gods were worshipped"], ["know", K("constellation"), "Constellations", "Gods and heroes in the stars"]],
-    "myth:hero": [["media", K("film"), "Movies", "Films about legendary heroes"], ["know", K("constellation"), "Constellations", "Heroes placed among the stars"]],
+    "myth:hero": [["history", K("ruler"), "Real kings and queens (history atlas)", "The real rulers behind the legends"], ["media", K("film"), "Movies", "Films about legendary heroes"], ["know", K("constellation"), "Constellations", "Heroes placed among the stars"]],
     "myth:creature": [["animal", K("monster"), "Monsters and creatures (animal atlas)", "Kaiju and creatures from fiction"], ],
     "myth:spirit": [["know", K("religion"), "Religions", "Angels and demons in world faiths"]],
     "myth:story": [["media", K("book"), "Books", "Famous books, including myths and fairy tales"], ["know", K("language"), "Languages", "The languages myths were told in"]],
@@ -210,7 +211,17 @@
     "storage:datacenter": [["arch", K("office"), "Office buildings", "Big buildings of the digital age"], ["know", K("country"), "Countries", "Where the internet's data lives"]],
     "storage:archive": [["media", K("book"), "Books", "What digital libraries preserve"], ["media", K("website"), "Websites", "The sites web archives save"]],
     "storage:company": [["money", "finance.html", "Finance", "Markets and big companies"], ["cars", "index.html", "Car makers", "Another industry of giants"]],
-    "storage:compare": [["media", K("film"), "Movies", "How big is a film?"], ["media", K("videogame"), "Video games", "How big is a game?"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
+    "storage:compare": [["media", K("film"), "Movies", "How big is a film?"], ["media", K("videogame"), "Video games", "How big is a game?"]],    "history:index": [["arch", K("castle"), "Castles", "Where history was defended"], ["money", "index.html#catalogue", "Money", "Coins and banknotes through history"], ["myth", K("god"), "Gods and goddesses", "What ancient peoples believed"]],
+    "history:war": [["cars", "vehicles.html", "Military vehicles", "Tanks and trucks of every war"], ["arch", K("castle"), "Castles", "Fortresses and their sieges"], ["media", K("film"), "Movies", "War films"]],
+    "history:battle": [["arch", K("castle"), "Castles", "Fortresses that were besieged"], ["know", K("country"), "Countries", "The countries those places are in today"]],
+    "history:state": [["know", K("country"), "Countries today", "What came after the empires"], ["money", "index.html#catalogue", "Money", "Old currencies of vanished states"]],
+    "history:dynasty": [["arch", K("palace"), "Palaces", "Where the dynasties lived"], ["arch", K("castle"), "Castles", "Royal strongholds"]],
+    "history:city": [["arch", K("ancient"), "Ancient sites", "Ruins and monuments of the ancient world"], ["myth", K("place"), "Legendary places", "Cities that only existed in myth"]],
+    "history:period": [["geo", "index.html", "Deep time", "Before people: the geological ages"], ["arch", K("style"), "Architectural styles", "Every age built differently"]],
+    "history:ruler": [["arch", K("palace"), "Palaces", "Royal palaces of the world"], ["money", "index.html#catalogue", "Money", "Rulers on coins and banknotes"]],
+    "history:explorer": [["know", K("island"), "Islands", "What the explorers found"], ["cars", "vehicles.html", "Ships", "The ships of exploration"]],
+    "history:plague": [["animal", "index.html", "World Animal Atlas", "Rats, fleas and mosquitoes that spread disease"]],
+    "history:timeline": [["geo", "index.html", "Geological time", "The deep past before history"], ["myth", K("story"), "Myths and legends", "How people told their past"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
   };
   const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   const P = new URLSearchParams(location.search), kind = P.get("kind") || P.get("list") || "";
