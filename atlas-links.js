@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -15,7 +15,8 @@
     myth: ["https://world-myth-atlas.vercel.app/", "🌙", "World Myth Atlas", "Gods, legends, creatures, spirits, the occult and fantasy"],
     card: ["https://world-card-atlas.vercel.app/", "🂡", "World Card Atlas", "Card games, trading cards, playing cards, poker and bridge"],
     storage: ["https://world-storage-atlas.vercel.app/", "💾", "World Storage Atlas", "Drives, discs, memory, databases, cloud and data centres"],
-    history: ["https://world-history-atlas-seven.vercel.app/", "⚔️", "World History Atlas", "Wars, empires, revolutions, treaties and the people of history"]
+    history: ["https://world-history-atlas-seven.vercel.app/", "⚔️", "World History Atlas", "Wars, empires, revolutions, treaties and the people of history"],
+    health: ["https://world-health-atlas.vercel.app/", "🩺", "World Health Atlas", "Diseases, the human body, medicines and hospitals"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -220,8 +221,14 @@
     "history:period": [["geo", "index.html", "Deep time", "Before people: the geological ages"], ["arch", K("style"), "Architectural styles", "Every age built differently"]],
     "history:ruler": [["arch", K("palace"), "Palaces", "Royal palaces of the world"], ["money", "index.html#catalogue", "Money", "Rulers on coins and banknotes"]],
     "history:explorer": [["know", K("island"), "Islands", "What the explorers found"], ["cars", "vehicles.html", "Ships", "The ships of exploration"]],
-    "history:plague": [["animal", "index.html", "World Animal Atlas", "Rats, fleas and mosquitoes that spread disease"]],
-    "history:timeline": [["geo", "index.html", "Geological time", "The deep past before history"], ["myth", K("story"), "Myths and legends", "How people told their past"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
+    "history:plague": [["health", K("outbreak"), "Epidemics and pandemics (health atlas)", "The diseases behind them"], ["animal", "index.html", "World Animal Atlas", "Rats, fleas and mosquitoes that spread disease"]],
+    "history:timeline": [["geo", "index.html", "Geological time", "The deep past before history"], ["myth", K("story"), "Myths and legends", "How people told their past"]],    "health:index": [["plant", K("medicinal"), "Medicinal plants", "Plants that medicines come from"], ["animal", "index.html", "World Animal Atlas", "Animals, and the diseases they share with us"], ["history", K("plague"), "Pandemics in history", "Plagues and famines that changed the world"]],
+    "health:infect": [["history", K("plague"), "Pandemics and famines", "The great epidemics of history"], ["animal", "index.html", "World Animal Atlas", "Mosquitoes, rats and other carriers of disease"]],
+    "health:drug": [["plant", K("medicinal"), "Medicinal plants", "Where many medicines began"], ["geo", K("mineral"), "Minerals", "Minerals used in medicine"]],
+    "health:outbreak": [["history", K("plague"), "Pandemics and famines", "More on the history atlas"], ["know", K("country"), "Countries", "Where outbreaks happened"]],
+    "health:hospital": [["arch", K("hospital"), "Hospital buildings", "The architecture of hospitals"], ["know", K("country"), "Countries", "Health around the world"]],
+    "health:scientist": [["know", K("scientist"), "Scientists", "Scientists in every field"], ["history", K("historian"), "Historians", "Who wrote the history of medicine"]],
+    "health:anatomy": [["animal", K("mammal"), "Mammals", "Our closest relatives' bodies"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
   };
   const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   const P = new URLSearchParams(location.search), kind = P.get("kind") || P.get("list") || "";
