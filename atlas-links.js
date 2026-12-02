@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -17,7 +17,8 @@
     storage: ["https://world-storage-atlas.vercel.app/", "💾", "World Storage Atlas", "Drives, discs, memory, databases, cloud and data centres"],
     history: ["https://world-history-atlas-seven.vercel.app/", "⚔️", "World History Atlas", "Wars, empires, revolutions, treaties and the people of history"],
     health: ["https://world-health-atlas.vercel.app/", "🩺", "World Health Atlas", "Diseases, the human body, medicines and hospitals"],
-    food: ["https://world-food-atlas.vercel.app/", "🍲", "World Food Atlas", "Dishes, cuisines, desserts, cheese, wine and chefs"]
+    food: ["https://world-food-atlas.vercel.app/", "🍲", "World Food Atlas", "Dishes, cuisines, desserts, cheese, wine and chefs"],
+    sports: ["https://world-sports-atlas.vercel.app/", "🏆", "World Sports Atlas", "Sports, events, clubs, leagues and athletes"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -31,7 +32,7 @@
     "cars:space": [["know", K("planet"), "Planets and moons", "The worlds these spacecraft visited"], ["know", K("star"), "Stars", "Famous stars"], ["know", K("galaxy"), "Galaxies and nebulae", "What space telescopes look at"], ["know", K("scientist"), "Scientists", "The astronomers and physicists behind space travel"]],
     "cars:parts": [["know", K("machine"), "Machines and engines", "Engines, gearboxes and other machines"], ["know", K("law"), "Laws of physics", "Friction, torque and thermodynamics"], ["know", "elements.html", "Periodic table", "The metals and materials cars are made of"]],
     "cars:history": [["know", "timeline.html", "History timeline", "What else happened in each century"], ["know", K("inventor"), "Inventors", "The people behind the inventions"], ["money", "article-history-of-money.html", "The history of money", "Another story of human invention"]],
-    "cars:motorsport": [["know", K("sport"), "Sports", "Motorsport and every other sport"], ["know", K("city"), "Cities", "The cities that host the big races"], ["media", K("film"), "Movies", "Racing films and more"]],
+    "cars:motorsport": [["sports", "index.html", "World Sports Atlas", "Every other sport, from football to fencing"], ["know", K("sport"), "Sports", "Motorsport and every other sport"], ["know", K("city"), "Cities", "The cities that host the big races"], ["media", K("film"), "Movies", "Racing films and more"]],
     "money:index": [["know", K("country"), "Countries of the world", "Capitals, languages and population of every country"], ["cars", "index.html", "Cars of every country", "The car makes of each country"], ["know", "timeline.html", "History timeline", "Money's history alongside world history"]],
     "money:globe": [["know", "globe.html", "World explorer", "Click any country for its facts, history and people"], ["cars", "globe.html", "Car globe", "The same globe, showing each country's car makes"], ["know", K("country"), "Countries of the world", "Facts about every country"]],
     "money:commemorative": [["arch", K("monument"), "Monuments and landmarks", "Many appear on coins and notes"], ["know", "timeline.html", "History timeline", "The events these coins and notes celebrate"], ["know", K("scientist"), "Scientists", "Many commemoratives honour scientists"], ["know", K("war"), "Wars", "Anniversaries of wars and peace"], ["media", K("painting"), "Paintings", "Famous artworks, often shown on money"]],
@@ -124,7 +125,7 @@
     "arch:architect": [["media", K("painter"), "Painters and artists", "Other great artists"], ["know", K("inventor"), "Inventors", "Engineers and inventors"]],
     "arch:material": [["plant", K("conifer"), "Conifers", "Pine, spruce and other building timber"], ["geo", K("rock"), "Rocks", "Granite, marble, sandstone and more"], ["know", K("mineral"), "Minerals and rocks", "Stone, marble and granite"], ["know", "elements.html", "Periodic table", "Iron, copper, aluminium and more"]],
     "arch:bridge": [["cars", "motorsport.html", "Famous roads and bridges", "Roads, motorways, bridges and tunnels"], ["cars", "roadtrips.html", "Famous road trips", "Drive across them"]],
-    "arch:stadium": [["know", K("sport"), "Sports", "The sports played there"], ["cars", "motorsport.html", "Race circuits", "Motorsport tracks"]],
+    "arch:stadium": [["sports", K("club"), "Football clubs (sports atlas)", "The clubs that play here"], ["know", K("sport"), "Sports", "The sports played there"], ["cars", "motorsport.html", "Race circuits", "Motorsport tracks"]],
     "arch:station": [["cars", "vehicles.html", "Trains and other vehicles", "Every kind of vehicle"]],
     "arch:skyscraper": [["know", K("city"), "Cities", "The cities with the tallest skylines"], ["money", "finance.html", "Finance", "Banks and stock exchanges, often in these towers"]],
     "arch:house": [["media", K("film"), "Movies", "Many famous houses star in films"]],
@@ -241,7 +242,14 @@
     "food:drink": [["plant", K("crop"), "Crops", "Coffee, tea and cocoa as crops"]],
     "food:sauce": [["plant", K("spice"), "Spices", "Chillies, pepper and more"], ["plant", K("herb"), "Herbs", "Basil, mint and other herbs"]],
     "food:chef": [["media", K("tv"), "TV shows", "Cooking shows and their chefs"]],
-    "food:menu": [["know", K("country"), "Countries", "Every country of the world"], ["plant", K("spice"), "Spices", "What gives each cuisine its taste"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
+    "food:menu": [["know", K("country"), "Countries", "Every country of the world"], ["plant", K("spice"), "Spices", "What gives each cuisine its taste"]],    "sports:index": [["arch", K("stadium"), "Stadiums", "Where the games are played"], ["cars", "motorsport.html", "Motorsport", "Racing cars, drivers and circuits"], ["know", K("country"), "Countries", "Every country of the world"]],
+    "sports:club": [["arch", K("stadium"), "Stadiums", "Home grounds of the great clubs"], ["know", K("city"), "Cities", "The cities behind the clubs"]],
+    "sports:event": [["arch", K("stadium"), "Stadiums", "Olympic and World Cup stadiums"], ["history", K("period"), "History", "The eras the Games lived through"]],
+    "sports:team": [["arch", K("stadium"), "Stadiums and arenas", "Where the teams play"]],
+    "sports:athlete": [["health", K("anatomy"), "The human body", "Muscles, bones and the heart of an athlete"], ["cars", "vehicles.html", "Bicycles", "The bikes behind cycling"]],
+    "sports:sport": [["cars", "motorsport.html", "Motorsport", "Formula One, rallying and more"], ["card", K("game"), "Card games", "Games of skill at the table"]],
+    "sports:footballer": [["know", K("country"), "Countries", "Where the stars come from"]],
+    "sports:explorer": [["arch", K("stadium"), "Stadiums", "The world's great stadiums"], ["health", K("anatomy"), "The human body", "How sport works the body"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
   };
   const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   const P = new URLSearchParams(location.search), kind = P.get("kind") || P.get("list") || "";
