@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -16,7 +16,8 @@
     card: ["https://world-card-atlas.vercel.app/", "🂡", "World Card Atlas", "Card games, trading cards, playing cards, poker and bridge"],
     storage: ["https://world-storage-atlas.vercel.app/", "💾", "World Storage Atlas", "Drives, discs, memory, databases, cloud and data centres"],
     history: ["https://world-history-atlas-seven.vercel.app/", "⚔️", "World History Atlas", "Wars, empires, revolutions, treaties and the people of history"],
-    health: ["https://world-health-atlas.vercel.app/", "🩺", "World Health Atlas", "Diseases, the human body, medicines and hospitals"]
+    health: ["https://world-health-atlas.vercel.app/", "🩺", "World Health Atlas", "Diseases, the human body, medicines and hospitals"],
+    food: ["https://world-food-atlas.vercel.app/", "🍲", "World Food Atlas", "Dishes, cuisines, desserts, cheese, wine and chefs"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -166,12 +167,12 @@
     "animal:quiz": [["media", "quiz.html", "Which came first? (media)", "Another quiz"], ["geo", "quiz.html", "Geology quizzes", "Which mineral is harder?"]],    "know:species": [["plant", "index.html", "World Plant Atlas", "Plants, food plants, herbs and gardens"], ["animal", "index.html", "World Animal Atlas", "Mammals, birds, dinosaurs, breeds and more"], ["animal", "status.html", "Endangered animals", "Conservation status of every animal"]],
     "plant:index": [["animal", "index.html", "World Animal Atlas", "The animals that eat, pollinate and spread plants"], ["know", K("dish"), "Dishes and foods", "What plants become in the kitchen"], ["geo", K("rock"), "Rocks and soils", "What plants grow on"]],
     "plant:flowering": [["animal", K("insect"), "Insects", "The bees and butterflies that pollinate flowers"], ["know", K("species"), "Animals and plants (knowledge)", "More living things"]],
-    "plant:fruit": [["know", K("dish"), "Dishes", "Recipes with fruit"], ["know", K("drink"), "Drinks", "Juices, wines and more"]],
-    "plant:vegetable": [["know", K("dish"), "Dishes", "Dishes from every cuisine"]],
-    "plant:spice": [["know", K("dish"), "Dishes", "Where spices end up"], ["money", "article-history-of-money.html", "The history of money", "When spices were worth their weight in gold"]],
+    "plant:fruit": [["food", K("dessert"), "Desserts (food atlas)", "Cakes and sweets made with fruit"], ["know", K("dish"), "Dishes", "Recipes with fruit"], ["know", K("drink"), "Drinks", "Juices, wines and more"]],
+    "plant:vegetable": [["food", K("dish"), "Dishes (food atlas)", "Famous dishes from every country"], ["know", K("dish"), "Dishes", "Dishes from every cuisine"]],
+    "plant:spice": [["food", K("cuisine"), "Cuisines (food atlas)", "The cuisines of the world"], ["know", K("dish"), "Dishes", "Where spices end up"], ["money", "article-history-of-money.html", "The history of money", "When spices were worth their weight in gold"]],
     "plant:herb": [["know", K("dish"), "Dishes", "Cooking with herbs"]],
     "plant:medicinal": [["know", K("disease"), "Diseases", "What medicine treats"], ["know", K("scientist"), "Scientists", "The chemists who found drugs in plants"]],
-    "plant:grape": [["know", K("drink"), "Drinks", "Wines and more"], ["arch", K("house"), "Châteaux and estates", "Famous houses, many with vineyards"]],
+    "plant:grape": [["food", K("alcohol"), "Wines and drinks (food atlas)", "Wines, beers and cocktails"], ["know", K("drink"), "Drinks", "Wines and more"], ["arch", K("house"), "Châteaux and estates", "Famous houses, many with vineyards"]],
     "plant:forest": [["know", K("park"), "National parks", "Protected forests"], ["animal", K("mammal"), "Mammals", "Forest animals"]],
     "plant:garden": [["arch", K("palace"), "Palaces", "Many with famous gardens"], ["know", K("city"), "Cities", "Where the gardens are"]],
     "plant:famousgarden": [["arch", K("palace"), "Palaces and châteaux", "Versailles and other palace gardens"]],
@@ -229,8 +230,18 @@
     "health:hospital": [["arch", K("hospital"), "Hospital buildings", "The architecture of hospitals"], ["know", K("country"), "Countries", "Health around the world"]],
     "health:scientist": [["know", K("scientist"), "Scientists", "Scientists in every field"], ["history", K("historian"), "Historians", "Who wrote the history of medicine"]],
     "health:poison": [["plant", K("fungus"), "Fungi", "Including poisonous mushrooms"], ["animal", K("spider"), "Spiders", "Some carry venom"], ["animal", K("reptile"), "Reptiles", "Venomous snakes and lizards"], ["geo", K("mineral"), "Minerals", "Arsenic, mercury and other toxic minerals"]],
-    "health:poisoning": [["plant", K("fungus"), "Fungi", "Mushrooms that cause poisoning"], ["animal", K("seacreature"), "Sea creatures", "Jellyfish, pufferfish and cone snails"]],
-    "health:anatomy": [["animal", K("mammal"), "Mammals", "Our closest relatives' bodies"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
+    "health:poisoning": [["food", "index.html", "World Food Atlas", "Safe and delicious food of the world"], ["plant", K("fungus"), "Fungi", "Mushrooms that cause poisoning"], ["animal", K("seacreature"), "Sea creatures", "Jellyfish, pufferfish and cone snails"]],
+    "health:anatomy": [["animal", K("mammal"), "Mammals", "Our closest relatives' bodies"]],    "food:index": [["plant", K("fruit"), "Fruits", "The fruits behind the desserts"], ["plant", K("vegetable"), "Vegetables", "From the garden to the plate"], ["animal", K("farmbreed"), "Farm breeds", "Cattle, pigs and chickens"]],
+    "food:dish": [["plant", K("vegetable"), "Vegetables", "What goes into the dishes"], ["plant", K("spice"), "Spices", "The flavours of every cuisine"]],
+    "food:cheese": [["animal", K("farmbreed"), "Farm breeds", "The cows, goats and sheep behind the cheese"]],
+    "food:bread": [["plant", K("cereal"), "Cereals", "Wheat, rye and the grains of bread"]],
+    "food:noodle": [["plant", K("cereal"), "Cereals", "Wheat and rice"]],
+    "food:dessert": [["plant", K("fruit"), "Fruits", "Fruits for desserts"], ["plant", K("nut"), "Nuts", "Almonds, hazelnuts and more"]],
+    "food:alcohol": [["plant", K("grape"), "Grape varieties", "The grapes behind every wine"], ["plant", K("cereal"), "Cereals", "Barley for beer and whisky"]],
+    "food:drink": [["plant", K("crop"), "Crops", "Coffee, tea and cocoa as crops"]],
+    "food:sauce": [["plant", K("spice"), "Spices", "Chillies, pepper and more"], ["plant", K("herb"), "Herbs", "Basil, mint and other herbs"]],
+    "food:chef": [["media", K("tv"), "TV shows", "Cooking shows and their chefs"]],
+    "food:menu": [["know", K("country"), "Countries", "Every country of the world"], ["plant", K("spice"), "Spices", "What gives each cuisine its taste"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
   };
   const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   const P = new URLSearchParams(location.search), kind = P.get("kind") || P.get("list") || "";
