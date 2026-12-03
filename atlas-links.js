@@ -276,7 +276,7 @@
       const main = document.querySelector("main");
       if (main) main.appendChild(box); else if (foot) foot.parentNode.insertBefore(box, foot); else document.body.appendChild(box);
     }
-    if (foot) { const fam = document.createElement("div"); fam.className = "atl-fam"; fam.innerHTML = `<span>The World Atlas family:</span>` + Object.entries(S).map(([k, s]) => `<a href="${s[0]}" class="${k === me ? "me" : ""}" title="${s[3]}">${s[1]} ${s[2]}</a>`).join(""); foot.appendChild(fam); }
+    if (foot) { const fam = document.createElement("div"); fam.className = "atl-fam"; fam.innerHTML = `<a href="https://world-atlases.vercel.app/" style="font-weight:700;opacity:1">🗺️ All atlases</a><span>The World Atlas family:</span>` + Object.entries(S).map(([k, s]) => `<a href="${s[0]}" class="${k === me ? "me" : ""}" title="${s[3]}">${s[1]} ${s[2]}</a>`).join(""); foot.appendChild(fam); }
   }
   // the car and knowledge sites build their footer with JavaScript, so wait until the page has finished loading
   if (document.readyState === "complete") run(); else window.addEventListener("load", run);
