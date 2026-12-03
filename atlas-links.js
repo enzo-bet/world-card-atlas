@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -18,7 +18,8 @@
     history: ["https://world-history-atlas-seven.vercel.app/", "⚔️", "World History Atlas", "Wars, empires, revolutions, treaties and the people of history"],
     health: ["https://world-health-atlas.vercel.app/", "🩺", "World Health Atlas", "Diseases, the human body, medicines and hospitals"],
     food: ["https://world-food-atlas.vercel.app/", "🍲", "World Food Atlas", "Dishes, cuisines, desserts, cheese, wine and chefs"],
-    sports: ["https://world-sports-atlas.vercel.app/", "🏆", "World Sports Atlas", "Sports, events, clubs, leagues and athletes"]
+    sports: ["https://world-sports-atlas.vercel.app/", "🏆", "World Sports Atlas", "Sports, events, clubs, leagues and athletes"],
+    tech: ["https://world-tech-atlas.vercel.app/", "💻", "World Tech Atlas", "Software, devices, inventions, AI and the people of tech"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -64,7 +65,7 @@
     "media:band": [["know", K("musicinstrument"), "Musical instruments", "Guitars, drums, keyboards and more"]],
     "media:youtuber": [["know", "learn-online.html", "Educational channels", "The best channels for learning"]],
     "media:web": [["know", "learn-online.html", "Learn online", "Educational videos and courses"]],
-    "media:website": [["storage", K("archive"), "Web archives (storage atlas)", "Where old websites are saved"], ["know", K("resource"), "Learning websites", "Encyclopedias, dictionaries and digital libraries"]],
+    "media:website": [["tech", K("online"), "Social networks and online services (tech atlas)", "The services behind the sites"], ["storage", K("archive"), "Web archives (storage atlas)", "Where old websites are saved"], ["know", K("resource"), "Learning websites", "Encyclopedias, dictionaries and digital libraries"]],
     "media:years": [["know", "timeline.html", "History timeline", "What happened in the world that century"]],
     "media:quiz": [["know", "quiz.html", "Knowledge quizzes", "Element symbols, history and formulas"]],
     "know:index": [["geo", "index.html", "World Geology Atlas", "Gems, minerals, volcanoes and deep time"], ["cars", "globe.html", "Car globe", "Every country's car makes on a spinning globe"], ["cars", "index.html", "World Car Atlas", "Every car make and model"], ["money", "index.html", "World Money Atlas", "Every currency, coin and banknote"], ["media", "index.html", "World Media Atlas", "Every famous book, film, game and song"]],
@@ -207,7 +208,7 @@
     "card:bridge": [["know", K("country"), "Countries", "Where the champions come from"]],
     "card:magician": [["myth", K("occultist"), "Occultists", "Magic as belief rather than as a show"], ["media", K("film"), "Movies", "Films about magicians"]],
     "card:hands": [["media", K("gamedesigner"), "Game designers", "The people who invent games"], ["know", K("scientist"), "Scientists", "The mathematicians who worked out probability"]],
-    "card:decks": [["myth", K("divination"), "Divination", "How tarot cards became a way to tell fortunes"], ["know", K("country"), "Countries", "Where each deck is played"]],    "storage:index": [["media", K("videogame"), "Video games", "The games that fill our drives"], ["media", K("film"), "Movies", "What a terabyte of films looks like"], ["arch", K("office"), "Office buildings", "Where many data centres sit"]],
+    "card:decks": [["myth", K("divination"), "Divination", "How tarot cards became a way to tell fortunes"], ["know", K("country"), "Countries", "Where each deck is played"]],    "storage:index": [["tech", "index.html", "World Tech Atlas", "Software, devices, inventions and AI"], ["media", K("videogame"), "Video games", "The games that fill our drives"], ["media", K("film"), "Movies", "What a terabyte of films looks like"], ["arch", K("office"), "Office buildings", "Where many data centres sit"]],
     "storage:media": [["media", K("film"), "Movies", "Films that came on VHS, DVD and Blu-ray"], ["media", K("album"), "Albums", "Music on vinyl, cassette and CD"]],
     "storage:disc": [["media", K("album"), "Albums", "The first CDs held music"], ["media", K("film"), "Movies", "DVD and Blu-ray releases"]],
     "storage:memory": [["geo", K("mineral"), "Minerals", "Silicon and the minerals in every chip"], ["know", K("scientist"), "Scientists", "The physicists behind memory chips"]],
@@ -249,7 +250,14 @@
     "sports:athlete": [["health", K("anatomy"), "The human body", "Muscles, bones and the heart of an athlete"], ["cars", "vehicles.html", "Bicycles", "The bikes behind cycling"]],
     "sports:sport": [["cars", "motorsport.html", "Motorsport", "Formula One, rallying and more"], ["card", K("game"), "Card games", "Games of skill at the table"]],
     "sports:footballer": [["know", K("country"), "Countries", "Where the stars come from"]],
-    "sports:explorer": [["arch", K("stadium"), "Stadiums", "The world's great stadiums"], ["health", K("anatomy"), "The human body", "How sport works the body"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
+    "sports:explorer": [["arch", K("stadium"), "Stadiums", "The world's great stadiums"], ["health", K("anatomy"), "The human body", "How sport works the body"]],    "tech:index": [["storage", "index.html", "World Storage Atlas", "Drives, discs, memory and databases"], ["cars", "space.html", "Space", "Rockets, satellites and probes"], ["know", K("scientist"), "Scientists", "The scientists behind the inventions"]],
+    "tech:device": [["storage", K("media"), "Storage media", "What these devices store data on"], ["media", K("videogame"), "Video games", "What the consoles play"]],
+    "tech:chip": [["storage", K("memory"), "Memory and chips", "More chips on the storage atlas"], ["geo", K("mineral"), "Minerals", "Silicon and the minerals in electronics"]],
+    "tech:software": [["storage", K("db"), "Databases", "Where software keeps its data"], ["media", K("website"), "Websites", "Famous websites"]],
+    "tech:online": [["media", K("website"), "Websites and apps", "More websites on the media atlas"], ["media", K("youtuber"), "YouTubers", "Stars of online video"]],
+    "tech:invention": [["history", K("period"), "Historical periods", "The ages these inventions shaped"], ["cars", "history.html", "History of the car", "One invention that changed everything"]],
+    "tech:inventor": [["know", K("scientist"), "Scientists", "Scientists in every field"], ["history", K("explorer"), "Explorers", "Other pioneers"]],
+    "tech:timeline": [["history", "timeline.html", "History timeline", "What else happened in those years"], ["cars", "history.html", "Car history", "Cars through the decades"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
   };
   const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   const P = new URLSearchParams(location.search), kind = P.get("kind") || P.get("list") || "";
