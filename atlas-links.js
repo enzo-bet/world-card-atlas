@@ -1,5 +1,5 @@
 /* World Atlas family: links each page to the matching pages of the other atlases, plus a family bar in the footer.
-   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech" defer> */
+   Same file on all four sites; the <script> tag says which site it is on: <script src="atlas-links.js" data-site="money|cars|media|know|arch|geo|animal|plant|myth|card|storage|history|health|food|sports|tech|fashion|politics|games|weather|music|brands" defer> */
 (function () {
   "use strict";
   const me = (document.currentScript && document.currentScript.dataset.site) || "";
@@ -19,7 +19,13 @@
     health: ["https://world-health-atlas.vercel.app/", "🩺", "World Health Atlas", "Diseases, the human body, medicines and hospitals"],
     food: ["https://world-food-atlas.vercel.app/", "🍲", "World Food Atlas", "Dishes, cuisines, desserts, cheese, wine and chefs"],
     sports: ["https://world-sports-atlas.vercel.app/", "🏆", "World Sports Atlas", "Sports, events, clubs, leagues and athletes"],
-    tech: ["https://world-tech-atlas.vercel.app/", "💻", "World Tech Atlas", "Software, devices, inventions, AI and the people of tech"]
+    tech: ["https://world-tech-atlas.vercel.app/", "💻", "World Tech Atlas", "Software, devices, inventions, AI and the people of tech"],
+    fashion: ["https://world-fashion-atlas.vercel.app/", "👗", "World Fashion Atlas", "Clothes, styles, fashion houses, designers and models"],
+    politics: ["https://world-politics-atlas.vercel.app/", "🏛️", "World Politics Atlas", "Governments, parties, elections, movements and leaders"],
+    games: ["https://world-games-atlas.vercel.app/", "🎮", "World Games Atlas", "Board games, video games, toys, puzzles and players"],
+    weather: ["https://world-weather-atlas.vercel.app/", "🌦️", "World Weather Atlas", "Clouds, storms, floods, heat waves and climates"],
+    music: ["https://world-music-atlas.vercel.app/", "🎵", "World Music Atlas", "Genres, instruments, bands, festivals and musicians"],
+    brands: ["https://world-brands-atlas.vercel.app/", "™️", "World Brands Atlas", "Brands, shops, airlines, mascots and founders"]
   };
   const K = k => "browse.html?kind=" + k;
   // [site, path, title, why it is related]
@@ -65,7 +71,7 @@
     "media:band": [["know", K("musicinstrument"), "Musical instruments", "Guitars, drums, keyboards and more"]],
     "media:youtuber": [["know", "learn-online.html", "Educational channels", "The best channels for learning"]],
     "media:web": [["know", "learn-online.html", "Learn online", "Educational videos and courses"]],
-    "media:website": [["tech", K("online"), "Social networks and online services (tech atlas)", "The services behind the sites"], ["storage", K("archive"), "Web archives (storage atlas)", "Where old websites are saved"], ["know", K("resource"), "Learning websites", "Encyclopedias, dictionaries and digital libraries"]],
+    "media:website": [["brands", K("brand"), "Famous brands (brands atlas)", "The brands behind the websites"], ["tech", K("online"), "Social networks and online services (tech atlas)", "The services behind the sites"], ["storage", K("archive"), "Web archives (storage atlas)", "Where old websites are saved"], ["know", K("resource"), "Learning websites", "Encyclopedias, dictionaries and digital libraries"]],
     "media:years": [["know", "timeline.html", "History timeline", "What happened in the world that century"]],
     "media:quiz": [["know", "quiz.html", "Knowledge quizzes", "Element symbols, history and formulas"]],
     "know:index": [["geo", "index.html", "World Geology Atlas", "Gems, minerals, volcanoes and deep time"], ["cars", "globe.html", "Car globe", "Every country's car makes on a spinning globe"], ["cars", "index.html", "World Car Atlas", "Every car make and model"], ["money", "index.html", "World Money Atlas", "Every currency, coin and banknote"], ["media", "index.html", "World Media Atlas", "Every famous book, film, game and song"]],
@@ -250,14 +256,42 @@
     "sports:athlete": [["health", K("anatomy"), "The human body", "Muscles, bones and the heart of an athlete"], ["cars", "vehicles.html", "Bicycles", "The bikes behind cycling"]],
     "sports:sport": [["cars", "motorsport.html", "Motorsport", "Formula One, rallying and more"], ["card", K("game"), "Card games", "Games of skill at the table"]],
     "sports:footballer": [["know", K("country"), "Countries", "Where the stars come from"]],
-    "sports:explorer": [["arch", K("stadium"), "Stadiums", "The world's great stadiums"], ["health", K("anatomy"), "The human body", "How sport works the body"]],    "tech:index": [["storage", "index.html", "World Storage Atlas", "Drives, discs, memory and databases"], ["cars", "space.html", "Space", "Rockets, satellites and probes"], ["know", K("scientist"), "Scientists", "The scientists behind the inventions"]],
+    "sports:explorer": [["arch", K("stadium"), "Stadiums", "The world's great stadiums"], ["health", K("anatomy"), "The human body", "How sport works the body"]],    "tech:index": [["games", "index.html", "World Games Atlas", "Board games, video games and toys"], ["storage", "index.html", "World Storage Atlas", "Drives, discs, memory and databases"], ["cars", "space.html", "Space", "Rockets, satellites and probes"], ["know", K("scientist"), "Scientists", "The scientists behind the inventions"]],
     "tech:device": [["storage", K("media"), "Storage media", "What these devices store data on"], ["media", K("videogame"), "Video games", "What the consoles play"]],
     "tech:chip": [["storage", K("memory"), "Memory and chips", "More chips on the storage atlas"], ["geo", K("mineral"), "Minerals", "Silicon and the minerals in electronics"]],
     "tech:software": [["storage", K("db"), "Databases", "Where software keeps its data"], ["media", K("website"), "Websites", "Famous websites"]],
     "tech:online": [["media", K("website"), "Websites and apps", "More websites on the media atlas"], ["media", K("youtuber"), "YouTubers", "Stars of online video"]],
     "tech:invention": [["history", K("period"), "Historical periods", "The ages these inventions shaped"], ["cars", "history.html", "History of the car", "One invention that changed everything"]],
     "tech:inventor": [["know", K("scientist"), "Scientists", "Scientists in every field"], ["history", K("explorer"), "Explorers", "Other pioneers"]],
-    "tech:timeline": [["history", "timeline.html", "History timeline", "What else happened in those years"], ["cars", "history.html", "Car history", "Cars through the decades"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
+    "tech:timeline": [["history", "timeline.html", "History timeline", "What else happened in those years"], ["cars", "history.html", "Car history", "Cars through the decades"]],    "fashion:index": [["brands", "index.html", "World Brands Atlas", "More famous brands and shops"], ["history", K("period"), "Historical periods", "What people wore through history"], ["music", K("genre"), "Music genres", "The sounds behind the styles"]],
+    "fashion:house": [["brands", K("brand"), "Famous brands", "Brands beyond fashion"], ["brands", K("founder"), "Founders", "The people who built big brands"]],
+    "fashion:style": [["music", K("genre"), "Music genres", "Punk, goth, hip hop and the music behind each look"]],
+    "fashion:beauty": [["brands", K("beauty"), "Cosmetics brands", "More beauty brands"]],
+    "fashion:textile": [["plant", "index.html", "World Plant Atlas", "Cotton, linen and the plants behind fabrics"]],
+    "politics:index": [["history", "index.html", "World History Atlas", "Wars, empires and revolutions"], ["know", K("ideology"), "Ideologies", "More on political ideas"]],
+    "politics:protest": [["history", K("revolt"), "Revolutions and rebellions", "Uprisings through history"]],
+    "politics:politician": [["history", K("ruler"), "Kings, queens and emperors", "Rulers before elections"], ["history", K("revolutionary"), "Revolutionaries", "People who overthrew governments"]],
+    "politics:constitution": [["history", K("treaty"), "Treaties and declarations", "Agreements between countries"]],
+    "politics:timeline": [["history", "timeline.html", "History timeline", "What else happened in those years"]],
+    "games:index": [["card", "index.html", "World Card Atlas", "Card games, poker and trading cards"], ["media", K("videogame"), "Video games", "17,000 more video games"], ["tech", K("device"), "Consoles and computers", "The machines games run on"]],
+    "games:board": [["card", K("game"), "Card games", "Games played with cards"], ["card", K("designer"), "Card and board game designers", "More game designers"]],
+    "games:videogame": [["media", K("videogame"), "All video games", "The full list on the media atlas"], ["tech", K("device"), "Consoles", "What these games run on"]],
+    "games:character": [["media", K("character"), "Fictional characters", "Characters from films, books and comics"]],
+    "games:chess": [["card", K("poker"), "Poker players", "Champions of another game"]],
+    "weather:index": [["geo", "index.html", "World Geology Atlas", "Volcanoes, earthquakes and the rocks below"], ["know", K("sea"), "Seas and oceans", "Where hurricanes are born"]],
+    "weather:cyclone": [["geo", K("earthquake"), "Earthquakes", "Other natural disasters"], ["history", K("plague"), "Pandemics and famines", "Famines that droughts caused"]],
+    "weather:heat": [["history", K("plague"), "Famines", "When the harvests failed"], ["food", "index.html", "World Food Atlas", "What grows in each climate"]],
+    "weather:instrument": [["know", K("instrument"), "Scientific instruments", "More measuring instruments"]],
+    "music:index": [["media", K("album"), "Albums", "Thousands of albums on the media atlas"], ["media", K("song"), "Songs", "Famous songs"], ["know", K("musicinstrument"), "Instruments (knowledge atlas)", "More instruments"]],
+    "music:band": [["media", K("album"), "Albums", "What the bands released"], ["media", K("song"), "Songs", "Their famous songs"]],
+    "music:singer": [["media", K("singer"), "Singers and musicians (media atlas)", "More stars"], ["media", K("song"), "Songs", "Famous songs"]],
+    "music:venue": [["arch", "index.html", "World Architecture Atlas", "Great buildings of the world"]],
+    "music:genre": [["fashion", K("style"), "Fashion styles and subcultures", "The looks that go with the sounds"]],
+    "brands:index": [["fashion", K("house"), "Fashion houses", "Luxury and fashion brands"], ["food", K("restaurant"), "Restaurants and food chains", "Fast food and restaurant brands"], ["cars", "index.html", "World Car Atlas", "Every car brand"]],
+    "brands:food": [["food", K("drink"), "Coffee, tea and soft drinks", "What the drinks brands sell"], ["food", K("alcohol"), "Wine, beer and spirits", "More about beer and drinks"]],
+    "brands:company": [["tech", K("company"), "Tech companies", "The biggest tech firms"], ["money", "index.html", "World Money Atlas", "Money, gold and finance"]],
+    "brands:airline": [["cars", "index.html", "World Car Atlas", "Planes, trains and every vehicle"]],
+    "brands:founder": [["tech", K("inventor"), "Inventors", "Inventors who started companies"]],    "know:quiz": [["media", "quiz.html", "Which came first? (media)", "A quiz about films, games and albums"]]
   };
   const file = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
   const P = new URLSearchParams(location.search), kind = P.get("kind") || P.get("list") || "";
