@@ -1,0 +1,28 @@
+// Exact dates from Wikidata (CC0) for the atlas entries, month 02: [kind, Wikidata id, year, what happened]
+(window.DAYS = window.DAYS || {})["02"] = {
+"0201": [["designer",382288,1947,"born"],["poker",318464,1977,"born"],["tournament",56294459,2018,"began"]],
+"0202": [["bridge",669709,1977,"born"],["tournament",110754675,2022,"began"]],
+"0203": [["designer",1065987,1930,"born"],["poker",112653614,1988,"born"],["set",1617036,1997,"released"]],
+"0204": [["designer",323323,1920,"born"],["poker",3640837,1982,"born"],["tcg",546064,1999,"released"]],
+"0205": [["poker",446579,1983,"born"]],
+"0206": [["bridge",5495257,1965,"born"],["designer",1362951,2016,"died"],["magician",441178,2017,"died"],["poker",86423,1984,"born"],["poker",724754,1988,"died"]],
+"0207": [["bridge",708334,1964,"died"],["bridge",367769,1933,"born"],["magician",301559,2000,"died"]],
+"0208": [["bridge",561837,1959,"born"],["poker",59522,1974,"born"],["poker",598721,1981,"born"],["poker",3739850,1976,"born"],["poker",2466855,1988,"born"]],
+"0209": [["bridge",282882,1998,"died"],["designer",352604,1984,"born"],["designer",11736178,1980,"born"],["poker",246518,1966,"born"],["poker",352604,1984,"born"]],
+"0210": [["designer",2061793,2003,"died"],["magician",2642281,1844,"born"],["poker",1165961,1985,"born"],["poker",721725,2025,"died"],["poker",723016,1967,"born"],["tournament",110754675,2022,"ended"]],
+"0211": [["bridge",13604496,1965,"born"],["designer",35168428,1961,"born"],["tournament",56294459,2018,"ended"]],
+"0213": [["designer",82211,1959,"born"],["poker",444307,1974,"born"],["tournament",65246346,2019,"began"]],
+"0214": [["bridge",2407942,1922,"born"],["bridge",2454247,1934,"born"],["bridge",1793962,1970,"born"],["magician",2919575,1948,"born"]],
+"0215": [["magician",735273,1884,"born"],["poker",1370627,1978,"born"]],
+"0217": [["poker",440144,1976,"born"],["poker",2004052,1981,"born"]],
+"0218": [["poker",207705,1974,"born"],["poker",1509908,2013,"died"]],
+"0219": [["designer",54461127,1980,"born"],["magician",4681722,1932,"died"]],
+"0221": [["poker",1676976,1937,"born"],["poker",2006637,1981,"born"]],
+"0222": [["magician",1366683,1969,"born"]],
+"0223": [["bridge",20788556,1895,"born"],["magician",3273893,1913,"born"],["poker",17579939,1989,"born"],["tournament",65246346,2019,"ended"]],
+"0224": [["bridge",3110102,1960,"died"]],
+"0225": [["designer",5918148,2013,"died"],["poker",2622191,1961,"born"]],
+"0227": [["magician",449048,1971,"born"]],
+"0228": [["poker",862480,1996,"died"]],
+"0229": [["designer",16734400,1968,"born"]]
+};
